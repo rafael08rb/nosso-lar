@@ -1,19 +1,18 @@
 # Testes realizados e resultados
 
-Executados em 13/12/2026 neste ambiente, com o código entregue. **Resultado: 33/33 testes do backend, 34/34 cenários E2E e 9/9 verificações de migração aprovados.**
+Executados em 13/12/2026 neste ambiente, com o código entregue. **Resultado: 33/33 testes do backend, 35/35 cenários E2E e 9/9 verificações de migração aprovados.**
 
 ## O que foi testado de verdade, e o que não foi
 
-| Camada                                                                                    | Testado com                                                                                                                                                   | Real ou simulado                                                                       |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Regras de negócio, permissões, validação, histórico, auditoria, sessão HMAC, concorrência | Os arquivos `.gs` **reais**, executados em Node                                                                                                               | Real                                                                                   |
-| Google Sheets, LockService, CacheService, PropertiesService                               | Simulações fiéis (`tests/gas-env.js`): o mock do Sheets imita a remoção do apóstrofo, a execução de fórmulas e a conversão de datas, para provar as proteções | **Simulado**                                                                           |
-| Validação do ID token pelo Google (`tokeninfo`)                                           | Simulada: tokens "emitidos" pelo teste, com casos de aud errado, expirado, e-mail não verificado e emissor falso                                              | **Simulado**                                                                           |
-| Interface completa (login, telas, formulários, filtros, gráficos, responsivo)             | Chrome headless real (Playwright) contra o frontend real + backend real                                                                                       | Real (o botão do Google é substituído por um equivalente que entrega o token de teste) |
-| SQL de migração e RLS                                                                     | PostgreSQL 16 real, com `auth.jwt()` simulado como no Supabase                                                                                                | Real                                                                                   |
+| Camada | Testado com | Real ou simulado |
+|---|---|---|
+| Regras de negócio, permissões, validação, histórico, auditoria, sessão HMAC, concorrência | Os arquivos `.gs` **reais**, executados em Node | Real |
+| Google Sheets, LockService, CacheService, PropertiesService | Simulações fiéis (`tests/gas-env.js`): o mock do Sheets imita a remoção do apóstrofo, a execução de fórmulas e a conversão de datas, para provar as proteções | **Simulado** |
+| Validação do ID token pelo Google (`tokeninfo`) | Simulada: tokens "emitidos" pelo teste, com casos de aud errado, expirado, e-mail não verificado e emissor falso | **Simulado** |
+| Interface completa (login, telas, formulários, filtros, gráficos, responsivo) | Chrome headless real (Playwright) contra o frontend real + backend real | Real (o botão do Google é substituído por um equivalente que entrega o token de teste) |
+| SQL de migração e RLS | PostgreSQL 16 real, com `auth.jwt()` simulado como no Supabase | Real |
 
 **Não testado aqui** (depende das suas credenciais, e você faz no passo a passo de `PUBLICACAO.md`):
-
 - login com contas Google reais e o popup do Google Identity Services;
 - execução no runtime do Apps Script e na planilha real (cotas, latência, CacheService real);
 - publicação no GitHub Pages e o CORS real do Apps Script.
@@ -58,7 +57,7 @@ Cada teste confere o que ficou gravado nas abas (`Imoveis`, `Compras`, `Usuarios
 - ✔ Cache de leitura: usa CacheService e nunca serve dado velho após escrita
 - ✔ Login: JWT com aud errado ou expirado é recusado sem chamar o Google
 
-## E2E no navegador: `npm run test:e2e` (34/34)
+## E2E no navegador: `npm run test:e2e` (35/35)
 
 Os prints de cada etapa ficam em `tests/e2e/screenshots/`.
 
@@ -120,9 +119,10 @@ Os prints de cada etapa ficam em `tests/e2e/screenshots/`.
 **Responsivo**
 
 - ✔ Layout celular: navegação inferior, cards e modal
-  **Layout com valores altos**
+**Layout com valores altos**
 
 - ✔ Layout: valores milionários (R$ 1.234.567,89) não estouram os cards nem desalinham a linha de compras em 8 larguras (1920, 1536, 1366, 1280, 1100, 1024, 820 e 390 px)
+- ✔ Carregamento: cena "Chegando em casa…" anima e respeita "reduzir movimento"
 - ✔ Sem erros de JavaScript no console durante os testes
 
 ## Migração: `npm run test:migracao` (PostgreSQL 16)
@@ -150,20 +150,20 @@ Migração OK
 
 ## Mapa da seção 13 da especificação
 
-| Cenário                                        | Backend                                                        | E2E                                             |
-| ---------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------- |
-| Auth 1-3: login admin/colaborador/visualizador | Auth 1-3                                                       | Auth 1, Comp 2-3, Auth 3                        |
-| Auth 4: não autorizado                         | Auth 4                                                         | Auth 4                                          |
-| Auth 5: desativado                             | Auth 5                                                         | Perm 3 + Auth 5                                 |
-| Auth 6: manipular o próprio perfil             | Auth 6 (payload, rota admin, token forjado, campos de sistema) | Perm 4 (`perfil` no payload ignorado)           |
-| Auth 7: sessão inválida/expirada               | Auth 7, rotação de segredo, pré-filtro                         | Auth 7 (token adulterado e expirado)            |
-| Perm 1-3: cadastrar, alterar perfil, revogar   | Perm 1-3                                                       | Perm 1, Perm 2, Perm 3                          |
-| Perm 4: colaborador → administração            | Perm 4 (7 ações)                                               | Perm 4 (rota e chamada direta)                  |
-| Perm 5-6: visualizador edita/cadastra          | Perm 5-6                                                       | Auth 3 + Perm 5-6                               |
-| Perm 7: operação admin direto no backend       | Perm 7                                                         | Perm 4 (fetch direto)                           |
-| Imóveis 1-7                                    | Imóveis 1-6, validação, conflito, exclusão                     | Imóveis 1, 1b, 3-4, 5, 7 e Comp 5-6 (histórico) |
-| Compras 1-9                                    | Compras 1-7, duplicar/excluir, Compras 9                       | Compras 1 a 9                                   |
-| Compartilhamento 1-6                           | Compartilhamento 1-6                                           | Comp 2-6 + conflito simultâneo                  |
+| Cenário | Backend | E2E |
+|---|---|---|
+| Auth 1-3: login admin/colaborador/visualizador | Auth 1-3 | Auth 1, Comp 2-3, Auth 3 |
+| Auth 4: não autorizado | Auth 4 | Auth 4 |
+| Auth 5: desativado | Auth 5 | Perm 3 + Auth 5 |
+| Auth 6: manipular o próprio perfil | Auth 6 (payload, rota admin, token forjado, campos de sistema) | Perm 4 (`perfil` no payload ignorado) |
+| Auth 7: sessão inválida/expirada | Auth 7, rotação de segredo, pré-filtro | Auth 7 (token adulterado e expirado) |
+| Perm 1-3: cadastrar, alterar perfil, revogar | Perm 1-3 | Perm 1, Perm 2, Perm 3 |
+| Perm 4: colaborador → administração | Perm 4 (7 ações) | Perm 4 (rota e chamada direta) |
+| Perm 5-6: visualizador edita/cadastra | Perm 5-6 | Auth 3 + Perm 5-6 |
+| Perm 7: operação admin direto no backend | Perm 7 | Perm 4 (fetch direto) |
+| Imóveis 1-7 | Imóveis 1-6, validação, conflito, exclusão | Imóveis 1, 1b, 3-4, 5, 7 e Comp 5-6 (histórico) |
+| Compras 1-9 | Compras 1-7, duplicar/excluir, Compras 9 | Compras 1 a 9 |
+| Compartilhamento 1-6 | Compartilhamento 1-6 | Comp 2-6 + conflito simultâneo |
 
 ## Roteiro de validação depois de publicar (você + companheira)
 

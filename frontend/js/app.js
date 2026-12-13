@@ -1,7 +1,7 @@
 // Inicialização, login com Google, layout e roteamento.
 import { CONFIG } from './config.js';
 import { call, session, store, setAuthLostHandler, startSync, stopSync, syncNow, syncState } from './api.js';
-import { esc, icon, toast, L, timeAgo } from './ui.js';
+import { esc, icon, toast, L, timeAgo, loadingScene } from './ui.js';
 import * as Dashboard from './views/dashboard.js';
 import * as Imoveis from './views/imoveis.js';
 import * as Compras from './views/compras.js';
@@ -101,7 +101,7 @@ function logout() {
 
 // ------------------------------------------------------------------ Shell
 async function enterApp() {
-  app.innerHTML = `<div class="boot"><span class="spinner dark big"></span><p>Carregando a casa…</p></div>`;
+  app.innerHTML = `<div class="boot">${loadingScene()}</div>`;
   try {
     await store.load();
   } catch (e) {
