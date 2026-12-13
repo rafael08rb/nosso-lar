@@ -1,0 +1,6 @@
+node_modules/
+.clasp.json
+.clasprc.json
+tests/e2e/screenshots/FALHA-*.png
+*.backup.json
+nosso-lar-backup-*.json

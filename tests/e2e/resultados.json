@@ -1,0 +1,171 @@
+{
+  "executadoEm": "2026-12-13T13:49:08.160Z",
+  "results": [
+    {
+      "name": "Auth 4: não autorizado vê mensagem para pedir acesso",
+      "ok": true,
+      "ms": 222
+    },
+    {
+      "name": "Auth 7: token do Google inválido é recusado",
+      "ok": true,
+      "ms": 113
+    },
+    {
+      "name": "Auth 1: admin faz login e vê dashboard vazio com orientação",
+      "ok": true,
+      "ms": 396
+    },
+    {
+      "name": "Perm 1: admin autoriza companheira (colaboradora) e visualizador pela UI",
+      "ok": true,
+      "ms": 1265
+    },
+    {
+      "name": "Imóveis 1: cadastrar imóvel (persistido na aba Imoveis)",
+      "ok": true,
+      "ms": 4389
+    },
+    {
+      "name": "Imóveis 1b: validação de formulário (nome obrigatório, link inválido)",
+      "ok": true,
+      "ms": 535
+    },
+    {
+      "name": "Imóveis 3-4: alterar status (tabela) e favoritar (card)",
+      "ok": true,
+      "ms": 417
+    },
+    {
+      "name": "Imóveis 5: comparar dois imóveis com diferenças destacadas",
+      "ok": true,
+      "ms": 582
+    },
+    {
+      "name": "Imóveis 7: filtros e busca",
+      "ok": true,
+      "ms": 323
+    },
+    {
+      "name": "Comp 2-3: segunda pessoa entra e vê os imóveis do primeiro",
+      "ok": true,
+      "ms": 291
+    },
+    {
+      "name": "Perm 4: colaboradora força #/admin e é barrada (UI e backend)",
+      "ok": true,
+      "ms": 143
+    },
+    {
+      "name": "Comp 4: segunda pessoa edita o imóvel",
+      "ok": true,
+      "ms": 661
+    },
+    {
+      "name": "Comp 5-6: primeiro usuário vê a alteração (sincronização) e o histórico identifica quem fez",
+      "ok": true,
+      "ms": 805
+    },
+    {
+      "name": "Conflito: edição simultânea com versão antiga é recusada sem sobrescrever",
+      "ok": true,
+      "ms": 1010
+    },
+    {
+      "name": "Compras 1: cadastrar itens (persistidos na aba Compras)",
+      "ok": true,
+      "ms": 1935
+    },
+    {
+      "name": "Compras 3-4: alterar responsável e prioridade inline",
+      "ok": true,
+      "ms": 174
+    },
+    {
+      "name": "Compras 2 + quantidade: editar item e usar +/-",
+      "ok": true,
+      "ms": 4497
+    },
+    {
+      "name": "Compras 5-6: registrar valor pago (marca como comprado) e mudar status",
+      "ok": true,
+      "ms": 671
+    },
+    {
+      "name": "Compras: duplicar item",
+      "ok": true,
+      "ms": 4125
+    },
+    {
+      "name": "Compras 8: visualizações rápidas, filtros, agrupamento e ordenação",
+      "ok": true,
+      "ms": 298
+    },
+    {
+      "name": "Compras 7: histórico do item com responsável, prioridade e valor pago",
+      "ok": true,
+      "ms": 406
+    },
+    {
+      "name": "Compras: colaboradora não vê exclusão; admin exclui com confirmação",
+      "ok": true,
+      "ms": 8478
+    },
+    {
+      "name": "Compras 9: indicadores do dashboard batem com os dados",
+      "ok": true,
+      "ms": 380
+    },
+    {
+      "name": "Auth 3 + Perm 5-6: visualizador entra, vê tudo e não consegue editar",
+      "ok": true,
+      "ms": 584
+    },
+    {
+      "name": "Perm 2: admin altera perfil da visualizadora para colaboradora (vale na hora)",
+      "ok": true,
+      "ms": 718
+    },
+    {
+      "name": "Perm 3 + Auth 5: admin revoga acesso; sessão aberta cai e novo login é negado",
+      "ok": true,
+      "ms": 606
+    },
+    {
+      "name": "Último admin: botão de desativar não aparece para si e backend bloqueia rebaixamento",
+      "ok": true,
+      "ms": 381
+    },
+    {
+      "name": "Auditoria: tela com filtros por usuário e operação",
+      "ok": true,
+      "ms": 561
+    },
+    {
+      "name": "Configurações: orçamento salvo aparece no dashboard dos dois",
+      "ok": true,
+      "ms": 362
+    },
+    {
+      "name": "Auth 7: sessão adulterada/expirada leva ao login",
+      "ok": true,
+      "ms": 242
+    },
+    {
+      "name": "Persistência: dados continuam após fechar e reabrir o navegador",
+      "ok": true,
+      "ms": 443
+    },
+    {
+      "name": "Layout celular: navegação inferior, cards e modal",
+      "ok": true,
+      "ms": 924
+    },
+    {
+      "name": "Sem erros de JavaScript no console durante os testes",
+      "ok": true,
+      "ms": 1
+    }
+  ],
+  "pageErrors": []
+}

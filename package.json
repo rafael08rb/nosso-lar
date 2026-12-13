@@ -1,0 +1,17 @@
+{
+  "name": "nosso-lar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Organização compartilhada de imóveis e compras da casa (Apps Script + Sheets + frontend estático)",
+  "scripts": {
+    "test": "node --test tests/backend.test.js",
+    "test:e2e": "node tests/e2e/run.js",
+    "test:migracao": "bash tests/migracao-test.sh",
+    "dev": "node tests/e2e/server.js",
+    "push:backend": "clasp push"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.0.0",
+    "playwright": "^1.50.0"
+  }
+}
